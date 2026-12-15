@@ -1,5 +1,13 @@
 # Release verification
 
+## 1.2.2 pre-release checks
+
+These checks cover [943405e](https://github.com/agammann/vibe-beasts/commit/943405e176ae1ff5973cec1224c662ef02a4725b), the main build with first-partner guidance that still identified itself as 1.2.1. The 1.2.2 release commit updates version metadata, download links, the offline cache and documentation. The results below describe the earlier build.
+
+- [Windows integration run](https://github.com/agammann/vibe-beasts/actions/runs/49446112143) checked the [packaged Windows build](https://github.com/agammann/vibe-beasts/actions/runs/49231244922) against its receipts on GitHub-hosted Windows Server 2025. Mesa 26.3.1 llvmpipe provided software OpenGL 4.6. The snapshot loaded all 151 sprites, rendered eight frames and saved. GLFW warned about the window icon pixel format.
+- A separate native GUI run followed **Battle → Hatch your first partner**, hatched Charmander after 30 real awake seconds, checked manual pause and five seconds minimized, fed, cleaned, played and trained five times. A three-turn Clover Meadow win earned 20 XP. Exporting, training again, confirming a dropped backup and reopening restored the exported progress, including level 6 and five training points.
+- In an independent Windows Chrome 155 check, the hatch took 30 awake seconds. The countdown held during a 3.880-second pause and 4.179 seconds away after navigating off the page. Care and training succeeded. A four-turn win earned 20 XP and level 6. After reload, import and re-export, all 1,040 save tokens matched except `lastTime`. This check covered navigation away, with no separate hidden-tab result.
+
 ## 1.2.0 release checks
 
 The release workflow rebuilds the Windows edition and the actual WebAssembly core from one committed source tree. It checks C++ rules, evolution/save fixtures, Windows replacement-file failures, browser save recovery, and all 151 sprite hashes. The rebuilt browser core and cache must match the committed bundle before packaging.

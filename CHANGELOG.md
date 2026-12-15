@@ -1,5 +1,11 @@
 # Changes
 
+## 1.2.2
+
+- Open Battle before choosing an egg on Windows or in the browser and select **Hatch your first partner** to return to partner selection.
+- The updated offline cache includes this guidance. Battle rules and save compatibility are unchanged.
+- See the [Windows and browser checks for the underlying build](https://github.com/agammann/vibe-beasts/blob/v1.2.2/VERIFIED.md).
+
 ## 1.2.1
 
 - Bound native save and import reads to 16,000 bytes using one regular-file handle; reject links, directories and oversized inputs while preserving existing progress.
