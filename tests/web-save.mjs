@@ -12,7 +12,7 @@ async function session(){
   const nodes=new Map(), events=new Map(), storage=new Map([[key,corrupt]]);
   const node=selector=>{
     if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',open:false,
-      showModal(){this.open=true;},close(){this.open=false;},contains(){return false;}});
+      showModal(){this.open=true;},close(){this.open=false;},contains(){return false;},focus(){}});
     return nodes.get(selector);
   };
   const on=(name,callback)=>events.set(name,callback);
@@ -58,3 +58,17 @@ assert.notEqual(restore.storage.get(key),corrupt,'A valid confirmed import resto
 assert.equal(fresh.cwrap('vb_load','number',['string'])(restore.storage.get(key)),1);
 assert.equal(fresh._vb_get(0),7);
 console.log('PASS: unreadable saves survive lifecycle events; explicit new game and valid import resume saving');
+
+
+// Exercise the Field Guide's input handler and rendered results against the actual core.
+await start.events.get('click')({target:{closest:()=>({dataset:{tab:'collection'}})}});
+const guideResults=value=>{
+  start.events.get('input')({target:{id:'dex-search',value,selectionStart:value.length}});
+  return [...start.node('#content').innerHTML.matchAll(/<small>No\. (\d+)<\/small>/g)].map(match=>match[1]);
+};
+assert.deepEqual(guideResults('025'),['025'],'A displayed, zero-padded Pokédex number finds that exact entry');
+assert.deepEqual(guideResults('25'),['025'],'Numeric queries do not match another number by substring');
+assert.deepEqual(guideResults(' pIkAcHu '),['025'],'Names remain case-insensitive and ignore surrounding whitespace');
+assert.deepEqual(guideResults('999'),[],'Numbers outside the guide do not match');
+assert.equal(guideResults('').length,151,'Clearing search restores all entries');
+console.log('PASS: Field Guide accepts padded and unpadded exact numbers and still searches by name');
