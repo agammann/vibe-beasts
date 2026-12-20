@@ -12,13 +12,13 @@ async function session(){
   const nodes=new Map(), events=new Map(), storage=new Map([[key,corrupt]]);
   const node=selector=>{
     if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',open:false,
-      showModal(){this.open=true;},close(){this.open=false;},contains(){return false;},focus(){}});
+      after(child){this.next=child;},showModal(){this.open=true;},close(){this.open=false;},contains(){return false;},focus(){}});
     return nodes.get(selector);
   };
   const on=(name,callback)=>events.set(name,callback);
-  const document={hidden:false,querySelector:node,querySelectorAll:()=>[],addEventListener:on};
+  const document={hidden:false,querySelector:selector=>selector==='.device-actions'&&!node('#content').innerHTML.includes('class="device-actions"')?null:node(selector),querySelectorAll:()=>[],addEventListener:on};
   await runInNewContext(`(async()=>{${source}\n})()`,{
-    createVibeCore,document,window:{addEventListener:on},navigator:{},setInterval(){},
+    createVibeCore,document,window:{addEventListener:on,matchMedia:()=>({matches:true,addEventListener(){}})},navigator:{},setInterval(){},
     localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
     console:{error(error){throw error;}}
   });
@@ -34,6 +34,7 @@ assert.equal(start.storage.get(key),corrupt,'Lifecycle saves must preserve unrea
 start.document.hidden=false;
 start.events.get('visibilitychange')();
 await start.events.get('click')({target:{closest:()=>({dataset:{action:'0',arg:'1'}})}});
+assert.equal(start.node('.device-actions').next,start.node('#notice'),'Narrow screens keep the live status beside care controls');
 assert.notEqual(start.storage.get(key),corrupt,'Choosing a new partner replaces the unreadable save');
 const fresh=await createVibeCore();
 assert.equal(fresh.cwrap('vb_load','number',['string'])(start.storage.get(key)),1);
