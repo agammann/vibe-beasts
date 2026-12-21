@@ -1,6 +1,6 @@
 # Vibe Beasts
 
-A little partner. A long adventure.
+An egg hatches at **level 5** after 30 awake, active seconds. [Follow a recorded Clover Meadow battle](VERIFIED.md#122-pre-release-checks) to see how five training sessions and a three-turn win brought one partner to **level 6**.
 
 A free, unofficial Pokémon virtual pet by **agammann**, with original Pokémon Yellow sprites, short turn-based battles, and a C++ game engine shared by the browser and Windows versions.
 
