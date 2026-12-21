@@ -70,7 +70,9 @@ for(const entries of [
 }
 
 const restore=await session();
-await restore.events.get('change')({target:{id:'save-file',files:[{size:backup.length,text:async()=>backup}]}});
+const input={id:'save-file',value:'backup.save',files:[{size:backup.length,text:async()=>backup}]};
+await restore.events.get('change')({target:input});
+assert.equal(input.value,'','Allow selecting the same save again before confirmation');
 restore.node('#confirm-import').onclick();
 restore.events.get('pagehide')();
 assert.notEqual(restore.storage.get(key),corrupt,'A valid confirmed import restores normal saving');

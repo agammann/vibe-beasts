@@ -14,13 +14,17 @@ A free, unofficial Pokémon virtual pet by **agammann**, with original Pokémon 
 
 **Windows 10/11, 64-bit:** download the release ZIP, extract the entire folder, and double-click **Play.cmd**. No compiler, account or internet connection is needed. Optional: **Install.cmd** copies the app into your local application folder, creates a desktop shortcut and launches it. The installer needs no administrator access. Release executables are unsigned; Windows may show its normal download/reputation prompt.
 
-Choose **vibe-beasts_1.2.2_windows-x64.zip** for the ready-to-play game. The same release includes a source ZIP for developers and a browser ZIP for local serving or your own HTTPS host. To use the browser ZIP, extract it, run `node serve.mjs` from its folder with Node.js 22 or later, and open http://localhost:4173.
+Choose **vibe-beasts_1.2.2_windows-x64.zip** for the ready-to-play game. The same release includes a source ZIP for developers and a browser ZIP for local serving or your own HTTPS host.
 
-The v1.2.2 browser ZIP uses backslashes in paths. On Linux, `unzip` can warn and exit with status 1, and Python’s `zipfile` can leave backslashes in filenames. If `dist/index.html` is missing, extract the source ZIP instead and run `node scripts/serve.mjs` from its root.
+The v1.2.2 browser ZIP uses backslashes in paths. On Linux, `unzip` can warn and exit with status 1, and Python’s `zipfile` can leave backslashes in filenames. If `dist/index.html` is missing, use the newer archive below.
 
 The three packages carry the same version, source commit and file manifest. Compare their SHA-256 with the release's `SHA256SUMS` before extraction. Older Windows `v1.1.0` remains available in the release history.
 
-In the v1.2.2 browser game and the linked demo, search the **Field Guide** by name. With **All 151** selected, `025` finds nothing and `25` matches both 025 and 125. On `main`, either query finds only 025.
+In the live demo’s **Field Guide**, searching for `25` or `025` with **All 151** selected finds only **#025**. If you’ve played before, reload for updates and keep your site data.
+
+In the original v1.2.2 browser ZIP, `025` still finds nothing and `25` matches both #025 and #125. That ZIP can overwrite an empty save without warning.
+
+For local play with the latest fixes, extract the [newer prebuilt browser files](https://github.com/agammann/vibe-beasts/archive/refs/heads/main.zip). From the extracted root containing `dist/` and `scripts/serve.mjs`, run `node scripts/serve.mjs` with Node.js 22+ and open http://localhost:4173. No patch is needed.
 
 ## Your first adventure
 
@@ -53,7 +57,7 @@ Use **Game & saves → Export save** to make a backup or move between editions. 
 
 Clearing browser data can erase your browser save and offline files. Keep exported backups. Like other local single-player games, saves are editable and are not intended for competitive rankings.
 
-If either edition flags a save as unreadable, it keeps that data through reloads and navigation. On `main`, the browser warns you and preserves an empty save. If no save exists, it starts normally. The v1.2.2 browser release and the linked demo can still overwrite an empty save without warning. Import a valid backup in **Game & saves**, or explicitly choose a partner to start a new adventure. A failed import leaves the stored data unchanged. Windows also keeps the previous good save if a replacement write fails. If the game folder is read-only, copy the portable edition to a writable folder before exporting.
+If either edition flags a save as unreadable, it keeps that data through reloads and navigation. The live demo warns you and preserves an empty save. If no save exists, it starts normally. Import a valid backup in **Game & saves**, or explicitly choose a partner to start a new adventure. A failed import leaves the stored data unchanged. Windows also keeps the previous good save if a replacement write fails. If the game folder is read-only, copy the portable edition to a writable folder before exporting.
 
 ## Source & credits
 
