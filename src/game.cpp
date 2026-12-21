@@ -23,7 +23,14 @@ void Game::tick(double now){
     // Suspended or background processes never award offline evolution time.
     if(delta>5||!clockSet||sleeping||paused||!pet().owned)return;
     auto& p=pet();
-    if(p.hatch<30){p.hatch=std::min(30.0,p.hatch+delta);if(p.hatch>=30){seen[p.id]=1;message=std::string("Your egg hatched into ")+dex(p.id).name+"!";}return;}
+    if(p.hatch<30){
+        p.hatch+=delta;
+        if(p.hatch<30)return;
+        delta=p.hatch-30;
+        p.hatch=30;
+        seen[p.id]=1;
+        message=std::string("Your egg hatched into ")+dex(p.id).name+"!";
+    }
     p.age=std::min(p.age+delta,315360000.0);p.stageAge=std::min(p.stageAge+delta,315360000.0);p.food=std::max(0.0,p.food-delta/300);p.joy=std::max(0.0,p.joy-delta/450);p.clean=std::max(0.0,p.clean-delta/600);
 }
 bool Game::choose(int f){if(f<0||f>=Families||wins<unlockAt(f)||battle.active)return false;selected=f;pet().owned=1;sleeping=0;message=pet().hatch<30?"A new egg! Set the clock and stay for its first moments.":std::string(dex(pet().id).name)+" is ready for an adventure.";return true;}

@@ -8,7 +8,19 @@
 #include <sstream>
 using namespace vb;
 static Game hatched(){Game g;g.choose(1);g.clockSet=1;g.tick(1000);for(int i=1;i<=30;i++)g.tick(1000+i);assert(g.pet().hatch==30);return g;}
+static void testHatchRemainder(){
+    Game g;
+    assert(g.choose(0));
+    g.clockSet=1;
+    for(int i=0;i<=29;i++)g.tick(1000+i);
+    g.tick(1031.5);
+    assert(g.pet().hatch==30 && g.seen[g.pet().id]);
+    assert(g.pet().age==1.5 && g.pet().stageAge==1.5);
+    g.tick(1032);
+    assert(g.pet().age==2);
+}
 int main(){
+    testHatchRemainder();
     Game egg;assert(!egg.encounter(0));assert(egg.choose(0));egg.tick(1000);egg.tick(1001);assert(egg.pet().hatch==0);egg.clockSet=1;egg.tick(1002);assert(egg.pet().hatch==1);egg.sleeping=1;egg.tick(1003);assert(egg.pet().hatch==1);egg.sleeping=0;egg.paused=1;egg.tick(1004);assert(egg.pet().hatch==1);
     auto g=hatched();assert(g.neededSeconds()==129600);g.tick(1031);assert(g.pet().stageAge==1);g.sleeping=1;g.tick(1032);assert(g.pet().stageAge==1);g.sleeping=0;g.paused=1;g.tick(1033);assert(g.pet().stageAge==1);g.paused=0;g.tick(1000000);assert(g.pet().stageAge==1);g.tick(1000001);assert(g.pet().stageAge==2);
     auto evo=hatched();evo.pet().stageAge=evo.pet().age=129569;evo.pet().stageXp=evo.pet().xp=220;assert(!evo.ready());evo.tick(1031);assert(evo.ready());evo.pet().food=evo.pet().joy=evo.pet().clean=0;assert(evo.evolve());assert(evo.pet().id==5&&evo.pet().stageAge==0&&evo.pet().stageXp==0);assert(evo.neededSeconds()==259200&&evo.neededXp()==620&&evo.neededLevel()==36&&evo.pet().age==129570&&evo.level()==16);assert(!evo.evolve());
