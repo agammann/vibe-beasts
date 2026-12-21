@@ -16,7 +16,11 @@ A free, unofficial Pokémon virtual pet by **agammann**, with original Pokémon 
 
 Choose **vibe-beasts_1.2.2_windows-x64.zip** for the ready-to-play game. The same release includes a source ZIP for developers and a browser ZIP for local serving or your own HTTPS host. To use the browser ZIP, extract it, run `node serve.mjs` from its folder with Node.js 22 or later, and open http://localhost:4173.
 
+The v1.2.2 browser ZIP uses backslashes in paths. On Linux, `unzip` can warn and exit with status 1, and Python’s `zipfile` can leave backslashes in filenames. If `dist/index.html` is missing, extract the source ZIP instead and run `node scripts/serve.mjs` from its root.
+
 The three packages carry the same version, source commit and file manifest. Compare their SHA-256 with the release's `SHA256SUMS` before extraction. Older Windows `v1.1.0` remains available in the release history.
+
+In the v1.2.2 browser game and the linked demo, search the **Field Guide** by name. With **All 151** selected, `025` finds nothing and `25` matches both 025 and 125. On `main`, either query finds only 025.
 
 ## Your first adventure
 
@@ -49,7 +53,7 @@ Use **Game & saves → Export save** to make a backup or move between editions. 
 
 Clearing browser data can erase your browser save and offline files. Keep exported backups. Like other local single-player games, saves are editable and are not intended for competitive rankings.
 
-If either edition cannot read a stored save, it keeps that data through reloads and navigation. Import a valid backup in **Game & saves**, or explicitly choose a partner to start a new adventure. A failed import leaves the stored data unchanged. Windows also keeps the previous good save if a replacement write fails. If the game folder is read-only, copy the portable edition to a writable folder before exporting.
+If either edition flags a save as unreadable, it keeps that data through reloads and navigation. An empty browser save can be overwritten without warning in both v1.2.2 and `main`. Import a valid backup in **Game & saves**, or explicitly choose a partner to start a new adventure. A failed import leaves the stored data unchanged. Windows also keeps the previous good save if a replacement write fails. If the game folder is read-only, copy the portable edition to a writable folder before exporting.
 
 ## Source & credits
 
