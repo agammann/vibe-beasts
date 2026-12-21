@@ -8,8 +8,8 @@ import createVibeCore from '../dist/core.js';
 const source=readFileSync(new URL('../dist/app.js',import.meta.url),'utf8')
   .replace("import createVibeCore from './core.js';",'');
 const key='vibe-beasts-save-v1', corrupt='VIBE_BEASTS 2\nunreadable recovery fixture';
-async function session(){
-  const nodes=new Map(), events=new Map(), storage=new Map([[key,corrupt]]);
+async function session(entries=[[key,corrupt]]){
+  const nodes=new Map(), events=new Map(), storage=new Map(entries);
   const node=selector=>{
     if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',open:false,
       after(child){this.next=child;},showModal(){this.open=true;},close(){this.open=false;},contains(){return false;},focus(){}});
@@ -19,7 +19,7 @@ async function session(){
   const document={hidden:false,querySelector:selector=>selector==='.device-actions'&&!node('#content').innerHTML.includes('class="device-actions"')?null:node(selector),querySelectorAll:()=>[],addEventListener:on};
   await runInNewContext(`(async()=>{${source}\n})()`,{
     createVibeCore,document,window:{addEventListener:on,matchMedia:()=>({matches:true,addEventListener(){}})},navigator:{},setInterval(){},
-    localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
+    localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
     console:{error(error){throw error;}}
   });
   return {nodes,node,events,storage,document};
@@ -50,8 +50,26 @@ await unreadableFile.events.get('change')({target:{id:'save-file',files:[{size:1
 assert.match(unreadableFile.node('#dialog-body').innerHTML,/Could not read that file/);
 assert.equal(unreadableFile.storage.get(key),corrupt,'A failed file read must preserve the stored save');
 
-const restore=await session();
+const missing=await session([]);
+assert.doesNotMatch(missing.node('#dialog-body').innerHTML,/Your save needs attention/);
+assert.ok(missing.storage.get(key),'Missing saves allow normal initial saving');
+
 const backup=start.storage.get(key);
+const legacyKey='pocket'+'-partner-save-v1';
+for(const entries of [
+  [[key,'']],
+  [[key,''],[legacyKey,backup]],
+  [[legacyKey,'']]
+]){
+  const empty=await session(entries);
+  assert.match(empty.node('#dialog-body').innerHTML,/Your save needs attention/);
+  empty.document.hidden=true;
+  empty.events.get('visibilitychange')();
+  empty.events.get('pagehide')();
+  assert.deepEqual(empty.storage,new Map(entries),'Empty saves must survive startup and lifecycle events');
+}
+
+const restore=await session();
 await restore.events.get('change')({target:{id:'save-file',files:[{size:backup.length,text:async()=>backup}]}});
 restore.node('#confirm-import').onclick();
 restore.events.get('pagehide')();

@@ -35,7 +35,7 @@ Get-ChildItem -LiteralPath $windows | Copy-Item -Destination $windowsRoot -Recur
 Copy-Item -LiteralPath dist -Destination $browserRoot -Recurse
 Copy-Item -LiteralPath scripts/serve.mjs -Destination $browserRoot
 Copy-Item -LiteralPath CREDITS.md,LICENSE -Destination $browserRoot
-$browserReadme="# Vibe Beasts $version browser edition`n`nRun ``node serve.mjs`` from this folder, then open http://localhost:4173. Node.js 22 or later is required for the local server. Keep the complete dist folder. For HTTPS hosting, upload dist/ and serve .wasm as application/wasm. Do not open index.html through file://.`n`nExport backups in Game & saves. Clearing browser data can erase progress. Browser and Windows saves share one format. Pokémon artwork and trademarks retain their separate rights; see CREDITS.md. Source and ready-to-play Windows packages are available in the same release.`n"
+$browserReadme="# Vibe Beasts $version browser edition`n`nRun ``node serve.mjs`` from this folder, then open http://localhost:4173. Node.js 22 or later is required for the local server. Keep the complete dist folder. For HTTPS hosting, upload dist/ and serve .wasm as application/wasm. Do not open index.html through file://.`n`nExport backups in Game & saves. Clearing browser data can erase progress. Browser and Windows saves share one format. Pok$([char]0x00E9)mon artwork and trademarks retain their separate rights; see CREDITS.md. Source and ready-to-play Windows packages are available in the same release.`n"
 [IO.File]::WriteAllText((Join-Path $browserRoot 'README.md'),$browserReadme,$utf8)
 foreach($root in @($windowsRoot,$browserRoot)){[IO.File]::WriteAllText((Join-Path $root 'RELEASE.json'),$json,$utf8)}
 $sourceZip=Join-Path $directory $archives[0]
@@ -45,8 +45,19 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archive=[IO.Compression.ZipFile]::Open($sourceZip,[IO.Compression.ZipArchiveMode]::Update)
 try{$entry=$archive.CreateEntry("vibe-beasts-$version/RELEASE.json");$stream=$entry.Open();try{$bytes=$utf8.GetBytes($json);$stream.Write($bytes,0,$bytes.Length)}finally{$stream.Dispose()}}finally{$archive.Dispose()}
-Compress-Archive -LiteralPath $browserRoot -DestinationPath (Join-Path $directory $archives[1]) -CompressionLevel Optimal
-Compress-Archive -LiteralPath $windowsRoot -DestinationPath (Join-Path $directory $archives[2]) -CompressionLevel Optimal
+function New-PortableZip([string]$Root,[string]$Destination){
+    $folder=Get-Item -LiteralPath $Root
+    $zip=[IO.Compression.ZipFile]::Open($Destination,[IO.Compression.ZipArchiveMode]::Create,$utf8)
+    try{
+        foreach($file in Get-ChildItem -LiteralPath $folder.FullName -File -Recurse){
+            $relative=$file.FullName.Substring($folder.FullName.Length+1).Replace('\','/')
+            $entryName=$folder.Name+'/'+$relative
+            [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$file.FullName,$entryName,[IO.Compression.CompressionLevel]::Optimal)
+        }
+    }finally{$zip.Dispose()}
+}
+New-PortableZip -Root $browserRoot -Destination (Join-Path $directory $archives[1])
+New-PortableZip -Root $windowsRoot -Destination (Join-Path $directory $archives[2])
 $combined=''
 foreach($name in $archives){$line=(Get-FileHash -LiteralPath (Join-Path $directory $name) -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$name+"`n";[IO.File]::WriteAllText((Join-Path $directory ($name+'.sha256')),$line,$utf8);$combined+=$line}
 [IO.File]::WriteAllText((Join-Path $directory 'SHA256SUMS'),$combined,$utf8)

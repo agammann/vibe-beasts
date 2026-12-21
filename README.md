@@ -53,7 +53,7 @@ Use **Game & saves → Export save** to make a backup or move between editions. 
 
 Clearing browser data can erase your browser save and offline files. Keep exported backups. Like other local single-player games, saves are editable and are not intended for competitive rankings.
 
-If either edition flags a save as unreadable, it keeps that data through reloads and navigation. An empty browser save can be overwritten without warning in both v1.2.2 and `main`. Import a valid backup in **Game & saves**, or explicitly choose a partner to start a new adventure. A failed import leaves the stored data unchanged. Windows also keeps the previous good save if a replacement write fails. If the game folder is read-only, copy the portable edition to a writable folder before exporting.
+If either edition flags a save as unreadable, it keeps that data through reloads and navigation. On `main`, the browser warns you and preserves an empty save. If no save exists, it starts normally. The v1.2.2 browser release and the linked demo can still overwrite an empty save without warning. Import a valid backup in **Game & saves**, or explicitly choose a partner to start a new adventure. A failed import leaves the stored data unchanged. Windows also keeps the previous good save if a replacement write fails. If the game folder is read-only, copy the portable edition to a writable folder before exporting.
 
 ## Source & credits
 
