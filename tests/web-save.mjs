@@ -27,6 +27,8 @@ async function session(entries=[[key,corrupt]]){
 
 const start=await session();
 assert.match(start.node('#dialog-body').innerHTML,/Your save needs attention/);
+start.node('#dialog').close();
+assert.equal(start.node('#save-status').textContent,'Save needs attention','The warning remains visible after dismissal');
 start.document.hidden=true;
 start.events.get('visibilitychange')();
 start.events.get('pagehide')();
@@ -36,6 +38,7 @@ start.events.get('visibilitychange')();
 await start.events.get('click')({target:{closest:()=>({dataset:{action:'0',arg:'1'}})}});
 assert.equal(start.node('.device-actions').next,start.node('#notice'),'Narrow screens keep the live status beside care controls');
 assert.notEqual(start.storage.get(key),corrupt,'Choosing a new partner replaces the unreadable save');
+assert.equal(start.node('#save-status').textContent,'Saved on this device');
 const fresh=await createVibeCore();
 assert.equal(fresh.cwrap('vb_load','number',['string'])(start.storage.get(key)),1);
 assert.equal(fresh._vb_get(0),4);
@@ -53,6 +56,7 @@ assert.equal(unreadableFile.storage.get(key),corrupt,'A failed file read must pr
 const missing=await session([]);
 assert.doesNotMatch(missing.node('#dialog-body').innerHTML,/Your save needs attention/);
 assert.ok(missing.storage.get(key),'Missing saves allow normal initial saving');
+assert.equal(missing.node('#save-status').textContent,'Saved on this device');
 
 const backup=start.storage.get(key);
 const legacyKey='pocket'+'-partner-save-v1';
@@ -63,6 +67,7 @@ for(const entries of [
 ]){
   const empty=await session(entries);
   assert.match(empty.node('#dialog-body').innerHTML,/Your save needs attention/);
+  assert.equal(empty.node('#save-status').textContent,'Save needs attention');
   empty.document.hidden=true;
   empty.events.get('visibilitychange')();
   empty.events.get('pagehide')();
@@ -78,6 +83,7 @@ restore.events.get('pagehide')();
 assert.notEqual(restore.storage.get(key),corrupt,'A valid confirmed import restores normal saving');
 assert.equal(fresh.cwrap('vb_load','number',['string'])(restore.storage.get(key)),1);
 assert.equal(fresh._vb_get(0),7);
+assert.equal(restore.node('#save-status').textContent,'Saved on this device');
 console.log('PASS: unreadable saves survive lifecycle events; explicit new game and valid import resume saving');
 
 
