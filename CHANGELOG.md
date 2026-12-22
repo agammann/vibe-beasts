@@ -1,5 +1,12 @@
 # Changes
 
+## 1.2.3
+
+- Keep active time that carries past the moment an egg hatches.
+- Find #025 in the browser Field Guide with either `25` or `025`.
+- Warn before replacing an unreadable browser save and let players select the same import again after cancellation.
+- Use portable paths in the browser and Windows ZIPs. The browser package includes the local server.
+
 ## 1.2.2
 
 - Open Battle before choosing an egg on Windows or in the browser and select **Hatch your first partner** to return to partner selection.

@@ -1,5 +1,5 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "emscripten": "4.0.15",
   "inputs": {
     "src/game.cpp": "2de2a858b77e6eb2060bd92b9e5f2c3c993371cb8da0662626daf864075af78e",
