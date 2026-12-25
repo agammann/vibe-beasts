@@ -12,7 +12,7 @@ async function session(entries=[[key,corrupt]]){
   const nodes=new Map(), events=new Map(), storage=new Map(entries);
   const node=selector=>{
     if(!nodes.has(selector))nodes.set(selector,{innerHTML:'',textContent:'',open:false,
-      after(child){this.next=child;},showModal(){this.open=true;},close(){this.open=false;},contains(){return false;},focus(){}});
+      after(child){this.next=child;},showModal(){this.open=true;},close(){this.open=false;},contains(){return false;},focus(){},scrollIntoView(){}});
     return nodes.get(selector);
   };
   const on=(name,callback)=>events.set(name,callback);
@@ -99,3 +99,24 @@ assert.deepEqual(guideResults(' pIkAcHu '),['025'],'Names remain case-insensitiv
 assert.deepEqual(guideResults('999'),[],'Numbers outside the guide do not match');
 assert.equal(guideResults('').length,151,'Clearing search restores all entries');
 console.log('PASS: Field Guide accepts padded and unpadded exact numbers and still searches by name');
+
+// Optional challenge uses ordinary actions and real battle results, not fake progress.
+const guideCore=await createVibeCore();
+guideCore._vb_action(0,0); guideCore._vb_action(5,0);
+for(let tick=1000;tick<=1030;tick++)guideCore._vb_tick(tick);
+assert.equal(guideCore._vb_get(30),30);
+const guided=await session([[key,guideCore.cwrap('vb_save','string',[])()]]);
+const click=async target=>guided.events.get('click')({target:{closest:()=>({dataset:{},...target})}});
+await click({id:'challenge-start'});
+assert.match(guided.node('#intro-challenge').innerHTML,/Choose Train/);
+await click({dataset:{action:'1',arg:'3'}});
+assert.match(guided.node('#intro-challenge').innerHTML,/Training: complete/);
+await click({dataset:{action:'2',arg:'0'}});
+assert.match(guided.node('#intro-challenge').innerHTML,/Use Tackle and Guard/);
+for(let turn=0;turn<200&&!guided.node('#intro-challenge').innerHTML.includes('Challenge complete!');turn++)await click({dataset:{action:'3',arg:'0'}});
+assert.match(guided.node('#intro-challenge').innerHTML,/Challenge complete/);
+const guidedSave=guided.storage.get(key);
+await click({id:'challenge-stop'});
+assert.match(guided.node('#intro-challenge').innerHTML,/Try the first adventure challenge/);
+assert.equal(guided.storage.get(key),guidedSave,'Closing guidance must not reset or change game progress');
+console.log('PASS: optional challenge follows actual training and resolved battle, then closes without changing save');

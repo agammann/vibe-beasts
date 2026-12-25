@@ -14,3 +14,6 @@ nav{margin:0 0 26px;gap:0;background:#101c16;border:1px solid var(--line);border
 @media(max-width:360px){.intro h1{font-size:36px}.intro{min-height:227px}.hero-art{top:114px;right:-9px;transform:scale(.35)}.intro p{max-width:165px}}
 
 .device #notice{color:inherit;border-color:currentColor;margin:16px 0 0;padding:8px 12px;scroll-margin-bottom:16px}
+
+#intro-challenge { margin: 16px 0; }
+#intro-challenge p { margin: 8px 0 0; }
