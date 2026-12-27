@@ -1,5 +1,9 @@
 # Changes
 
+## 1.2.4
+
+- Follow the first training and battle steps and see the correct win count after one victory.
+
 ## 1.2.3
 
 - Keep active time that carries past the moment an egg hatches.

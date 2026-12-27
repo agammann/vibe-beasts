@@ -4,7 +4,7 @@ An egg hatches at **level 5** after 30 awake, active seconds. [Follow a recorded
 
 A free, unofficial Pokémon virtual pet by **agammann**, with original Pokémon Yellow sprites, short turn-based battles, and a C++ game engine shared by the browser and Windows versions.
 
-**[Play in your browser](https://vibe-beasts.alx21.chatgpt.site)** · **[Download for Windows](https://github.com/agammann/vibe-beasts/releases/download/v1.2.3/vibe-beasts_1.2.3_windows-x64.zip)** · [Build from source](BUILD.md)
+**[Play in your browser](https://vibe-beasts.alx21.chatgpt.site)** · **[Download for Windows](https://github.com/agammann/vibe-beasts/releases/download/v1.2.4/vibe-beasts_1.2.4_windows-x64.zip)** · [Build from source](BUILD.md)
 
 ![Vibe Beasts Windows edition](docs/windows-preview.png)
 
@@ -14,13 +14,13 @@ A free, unofficial Pokémon virtual pet by **agammann**, with original Pokémon 
 
 **Windows 10/11, 64-bit:** download the release ZIP, extract the entire folder, and double-click **Play.cmd**. No compiler, account or internet connection is needed. Optional: **Install.cmd** copies the app into your local application folder, creates a desktop shortcut and launches it. The installer needs no administrator access. Release executables are unsigned; Windows may show its normal download/reputation prompt.
 
-### Downloads for 1.2.3
+### Downloads for 1.2.4
 
-- **[Windows x64](https://github.com/agammann/vibe-beasts/releases/download/v1.2.3/vibe-beasts_1.2.3_windows-x64.zip)** includes the executable, launcher and optional installer.
-- **[Browser ZIP](https://github.com/agammann/vibe-beasts/releases/download/v1.2.3/vibe-beasts_1.2.3_browser.zip)** includes the prebuilt game. Extract the entire ZIP and open a terminal in `vibe-beasts-1.2.3-browser`. Run `node serve.mjs` with Node.js 22 or later and open http://localhost:4173. For HTTPS hosting, serve the contents of `dist/`.
-- **[Source ZIP](https://github.com/agammann/vibe-beasts/releases/download/v1.2.3/vibe-beasts_1.2.3_source.zip)** includes the [build instructions](BUILD.md).
+- **[Windows x64](https://github.com/agammann/vibe-beasts/releases/download/v1.2.4/vibe-beasts_1.2.4_windows-x64.zip)** includes the executable, launcher and optional installer.
+- **[Browser ZIP](https://github.com/agammann/vibe-beasts/releases/download/v1.2.4/vibe-beasts_1.2.4_browser.zip)** includes the prebuilt game. Extract the entire ZIP and open a terminal in `vibe-beasts-1.2.4-browser`. Run `node serve.mjs` with Node.js 22 or later and open http://localhost:4173. For HTTPS hosting, serve the contents of `dist/`.
+- **[Source ZIP](https://github.com/agammann/vibe-beasts/releases/download/v1.2.4/vibe-beasts_1.2.4_source.zip)** includes the [build instructions](BUILD.md).
 
-Before extraction, compare the ZIP’s SHA-256 with [SHA256SUMS](https://github.com/agammann/vibe-beasts/releases/download/v1.2.3/SHA256SUMS). Export your progress before switching files or browsers. Keep your site data when updating the live demo.
+Before extraction, compare the ZIP’s SHA-256 with [SHA256SUMS](https://github.com/agammann/vibe-beasts/releases/download/v1.2.4/SHA256SUMS). Export your progress before switching files or browsers. Keep your site data when updating the live demo.
 
 The browser ZIP includes the fixes without a separate patch. With **All 151** selected, `25` and `025` both find only #025. An unreadable save triggers a warning before replacement.
 
